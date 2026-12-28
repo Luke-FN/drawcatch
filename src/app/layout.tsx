@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DrawCatch — Never leave an approved builder PO unbilled",
+  title: "DrawCatch — Never leave a PO unbilled",
   description:
     "Reconcile builder purchase orders and VPOs against your accounting invoices in seconds—without sharing a portal login.",
 };

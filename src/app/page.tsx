@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/Logo";
 import { PilotForm } from "@/components/PilotForm";
 import { SiteHeader } from "@/components/SiteHeader";
 import { formatMoney, formatMoneyCompact } from "@/lib/money";
@@ -59,10 +60,8 @@ export default function HomePage() {
             <p className="text-[12px] font-medium tracking-[0.18em] text-pine">
               FOR PRODUCTION TRADE CONTRACTORS
             </p>
-            <h1 className="mt-5 text-[40px] leading-[1.05] font-semibold tracking-[-0.045em] sm:text-[52px] xl:text-[56px]">
-              Never leave an approved
-              <br />
-              builder PO unbilled.
+            <h1 className="mt-5 text-[40px] leading-[1.02] font-semibold tracking-[-0.05em] sm:text-[52px] xl:text-[56px]">
+              Never leave a PO unbilled
             </h1>
             <p className="mt-5 max-w-[46ch] text-[18px] leading-8 text-slate">
               Reconcile builder purchase orders and VPOs against your accounting invoices in
@@ -234,7 +233,7 @@ export default function HomePage() {
 
       <footer className="bg-pine-deep">
         <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-3 border-t border-white/10 px-6 py-8 text-[13px] text-white/70">
-          <p>DrawCatch · fictional sample data only</p>
+          <Logo tone="light" />
           <Link href="/app" className="text-white underline underline-offset-4 transition-opacity duration-200 hover:opacity-80">
             Live tool
           </Link>
