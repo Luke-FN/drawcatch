@@ -10,13 +10,13 @@ const LINKS = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-[#f5f6f2]/86 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[rgba(15,23,42,0.08)] bg-[#f6f5f1]/88 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1180px] flex-col gap-3 px-6 py-4 md:h-[72px] md:flex-row md:items-center md:justify-between md:py-0">
         <div className="flex items-center justify-between gap-4">
           <Logo />
           <Link
             href="/app"
-            className="btn inline-flex h-10 items-center rounded-[10px] bg-pine px-4 text-[14px] font-medium text-white hover:bg-[#0c3d2f] md:hidden"
+            className="btn obsidian inline-flex h-10 items-center rounded-[10px] px-4 text-[14px] font-medium md:hidden"
           >
             Try the Live Tool
           </Link>
@@ -30,7 +30,7 @@ export function SiteHeader() {
         </nav>
         <Link
           href="/app"
-          className="btn hidden h-10 items-center rounded-[10px] bg-pine px-4 text-[14px] font-medium text-white hover:bg-[#0c3d2f] md:inline-flex"
+          className="btn obsidian hidden h-10 items-center rounded-[10px] px-4 text-[14px] font-medium md:inline-flex"
         >
           Try the Live Tool
         </Link>

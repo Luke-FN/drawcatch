@@ -3,10 +3,10 @@ import { BrandMark } from "./BrandMark";
 
 export function Logo({
   href = "/",
-  tone = "pine",
+  tone = "ink",
 }: {
   href?: string;
-  tone?: "pine" | "light";
+  tone?: "ink" | "light";
 }) {
   const light = tone === "light";
   return (
@@ -16,7 +16,7 @@ export function Logo({
         light ? "text-white" : "text-ink"
       }`}
     >
-      <BrandMark tone={tone} className="h-8 w-8 shadow-[0_1px_2px_rgba(15,23,42,0.08)]" />
+      <BrandMark tone={tone} className="h-8 w-8 shadow-[0_1px_2px_rgba(15,23,42,0.1)]" />
       <span className="text-[17px] font-semibold tracking-[-0.03em]">DrawCatch</span>
     </Link>
   );

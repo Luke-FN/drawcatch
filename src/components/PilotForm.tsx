@@ -49,7 +49,7 @@ export function PilotForm() {
             required
             name="name"
             maxLength={120}
-            className="field mt-1.5 h-11 w-full rounded-xl border border-zinc-200/80 bg-[#f5f6f2] px-3 text-ink outline-none focus:border-pine"
+            className="field mt-1.5 h-11 w-full rounded-xl border border-[rgba(15,23,42,0.08)] bg-[#f6f5f1] px-3 text-ink outline-none focus:border-steel"
           />
         </label>
         <label className="block text-sm text-slate">
@@ -59,7 +59,7 @@ export function PilotForm() {
             type="email"
             name="email"
             maxLength={160}
-            className="field mt-1.5 h-11 w-full rounded-xl border border-zinc-200/80 bg-[#f5f6f2] px-3 text-ink outline-none focus:border-pine"
+            className="field mt-1.5 h-11 w-full rounded-xl border border-[rgba(15,23,42,0.08)] bg-[#f6f5f1] px-3 text-ink outline-none focus:border-steel"
           />
         </label>
         <label className="block text-sm text-slate">
@@ -68,7 +68,7 @@ export function PilotForm() {
             required
             name="company"
             maxLength={160}
-            className="field mt-1.5 h-11 w-full rounded-xl border border-zinc-200/80 bg-[#f5f6f2] px-3 text-ink outline-none focus:border-pine"
+            className="field mt-1.5 h-11 w-full rounded-xl border border-[rgba(15,23,42,0.08)] bg-[#f6f5f1] px-3 text-ink outline-none focus:border-steel"
           />
         </label>
         <label className="block text-sm text-slate">
@@ -77,7 +77,7 @@ export function PilotForm() {
             required
             name="trade"
             defaultValue="Electrical"
-            className="field mt-1.5 h-11 w-full rounded-xl border border-zinc-200/80 bg-[#f5f6f2] px-3 text-ink outline-none focus:border-pine"
+            className="field mt-1.5 h-11 w-full rounded-xl border border-[rgba(15,23,42,0.08)] bg-[#f6f5f1] px-3 text-ink outline-none focus:border-steel"
           >
             {RESIDENTIAL_TRADES.map((trade) => (
               <option key={trade}>{trade}</option>
@@ -90,7 +90,7 @@ export function PilotForm() {
             name="monthlyPos"
             maxLength={40}
             placeholder="e.g. 80–120"
-            className="field mt-1.5 h-11 w-full rounded-xl border border-zinc-200/80 bg-[#f5f6f2] px-3 text-ink outline-none focus:border-pine"
+            className="field mt-1.5 h-11 w-full rounded-xl border border-[rgba(15,23,42,0.08)] bg-[#f6f5f1] px-3 text-ink outline-none focus:border-steel"
           />
         </label>
         <label className="block text-sm text-slate sm:col-span-2">
@@ -99,7 +99,7 @@ export function PilotForm() {
             name="notes"
             maxLength={800}
             rows={3}
-            className="field mt-1.5 w-full rounded-xl border border-zinc-200/80 bg-[#f5f6f2] px-3 py-2 text-ink outline-none focus:border-pine"
+            className="field mt-1.5 w-full rounded-xl border border-[rgba(15,23,42,0.08)] bg-[#f6f5f1] px-3 py-2 text-ink outline-none focus:border-steel"
           />
         </label>
         <input
@@ -113,14 +113,14 @@ export function PilotForm() {
       <button
         type="submit"
         disabled={status === "saving"}
-        className="btn mt-5 inline-flex h-11 items-center rounded-[10px] bg-pine px-5 text-sm font-medium text-white hover:bg-[#0c3d2f] disabled:opacity-60"
+        className="btn obsidian mt-5 inline-flex h-11 items-center rounded-[10px] px-5 text-sm font-medium disabled:opacity-60"
       >
         {status === "saving" ? "Saving…" : status === "done" ? "Request saved" : "Join the Pilot"}
       </button>
       {message ? (
         <p
           className={`confirm-in mt-3 rounded-xl px-3 py-2 text-sm ${
-            status === "error" ? "bg-rose-50 text-rose-700" : "bg-[#e7f0eb] text-pine"
+            status === "error" ? "bg-rose-50 text-rose-700" : "bg-[#f6f5f1] text-ink"
           }`}
         >
           {message}

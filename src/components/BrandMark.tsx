@@ -1,13 +1,13 @@
 export function BrandMark({
-  tone = "pine",
+  tone = "ink",
   className = "h-8 w-8",
 }: {
-  tone?: "pine" | "light";
+  tone?: "ink" | "light";
   className?: string;
 }) {
-  const tile = tone === "light" ? "#F4F7F4" : "#0F4C3A";
-  const ink = tone === "light" ? "#0F4C3A" : "#FFFFFF";
-  const accent = "#34D399";
+  const tile = tone === "light" ? "#F6F5F1" : "#14161A";
+  const ink = tone === "light" ? "#14161A" : "#FFFFFF";
+  const accent = "#7EA0E0";
 
   return (
     <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">

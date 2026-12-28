@@ -42,9 +42,9 @@ type SourceState = {
 };
 
 function badgeClass(status: RowStatus): string {
-  if (status === "price_book") return "bg-[#fef3c7] text-[#a16207]";
-  if (status === "matched") return "bg-[#ecfdf3] text-pine";
-  return "bg-[#ffe4e6] text-[#be123c]";
+  if (status === "price_book") return "bg-[#fff7ed] text-[#b45309]";
+  if (status === "matched") return "bg-[#f6f5f1] text-[#166534]";
+  return "bg-[#fff7ed] text-[#b45309]";
 }
 
 function matchesFilter(row: LedgerRow, filter: FilterId): boolean {
@@ -168,7 +168,7 @@ export function ReconciliationWorkspace() {
 
   return (
     <div className="min-h-screen text-ink">
-      <header className="border-b border-zinc-200/80 bg-[#f5f6f2]/86 backdrop-blur-md">
+      <header className="border-b border-[rgba(15,23,42,0.08)] bg-[#f6f5f1]/88 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1240px] items-center justify-between px-6 py-4">
           <Logo />
           <Link href="/" className="text-sm text-slate transition-colors duration-200 hover:text-ink">
@@ -180,7 +180,7 @@ export function ReconciliationWorkspace() {
       <main className="mx-auto max-w-[1240px] px-6 py-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <h1 className="text-[32px] font-semibold tracking-[-0.04em]">PO & VPO reconciliation</h1>
+            <h1 className="font-display text-[34px] font-medium">PO & VPO reconciliation</h1>
             <p className="mt-1 text-[15px] text-slate">
               Upload builder and accounting CSVs. Files stay in this browser.
             </p>
@@ -189,20 +189,20 @@ export function ReconciliationWorkspace() {
             <button
               type="button"
               onClick={loadSample}
-              className="btn inline-flex h-10 items-center rounded-[10px] bg-pine px-4 text-sm font-medium text-white hover:bg-[#0c3d2f]"
+              className="btn obsidian inline-flex h-10 items-center rounded-[10px] px-4 text-sm font-medium"
             >
               Load Sample Builder Data
             </button>
             <button
               type="button"
               onClick={exportMismatches}
-              className="btn inline-flex h-10 items-center rounded-[10px] border border-zinc-200/80 bg-white px-4 text-sm font-medium text-ink hover:bg-[#f2f5f2]"
+              className="btn inline-flex h-10 items-center rounded-[10px] border border-[rgba(15,23,42,0.08)] bg-white px-4 text-sm font-medium text-ink shadow-[0_1px_1px_rgba(20,22,26,0.04)] hover:bg-[#f6f5f1]"
             >
               {exportNotice ? "Report downloaded" : "Export Mismatch Report (CSV)"}
             </button>
           </div>
         </div>
-        <p className="mt-3 min-h-[20px] text-sm text-pine">
+        <p className="mt-3 min-h-[20px] text-sm text-slate">
           {exportNotice || sampleNotice ? (
             <span className="confirm-in inline-block">{exportNotice || sampleNotice}</span>
           ) : (
@@ -211,7 +211,7 @@ export function ReconciliationWorkspace() {
         </p>
 
         <section className="mt-6 grid gap-3 md:grid-cols-4">
-          <Kpi label="RECOVERABLE LEAK" value={formatMoney(result.recoverableLeak)} pine />
+          <Kpi label="RECOVERABLE LEAK" value={formatMoney(result.recoverableLeak)} featured />
           <Kpi label="BUILDER POS CHECKED" value={String(result.builderPosChecked)} />
           <Kpi label="INVOICED TOTAL" value={formatMoney(result.invoicedTotal)} />
           <Kpi label="FLAGGED LOTS" value={String(result.flaggedLots)} />
@@ -220,7 +220,7 @@ export function ReconciliationWorkspace() {
         <section className="surface mt-6 rounded-2xl p-5 sm:p-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-              <h2 className="text-[22px] font-semibold tracking-[-0.03em]">Lot-by-lot ledger</h2>
+              <h2 className="font-display text-[24px] font-medium">Lot-by-lot ledger</h2>
               <p className="mt-1 text-[13px] text-slate">
                 {visible.length} of {result.rows.length} rows shown. Open a row to compare the PO, invoice,
                 and price book.
@@ -232,7 +232,7 @@ export function ReconciliationWorkspace() {
               <select
                 value={tradeFilter}
                 onChange={(event) => setTradeFilter(event.target.value)}
-                className="field mt-1 h-10 w-full rounded-xl border border-zinc-200/80 bg-[#f5f6f2] px-3 text-sm text-ink outline-none focus:border-pine"
+                className="field mt-1 h-10 w-full rounded-xl border border-[rgba(15,23,42,0.08)] bg-[#f6f5f1] px-3 text-sm text-ink outline-none focus:border-steel"
               >
                 <option value="all">All trades</option>
                 {RESIDENTIAL_TRADES.map((trade) => (
@@ -248,7 +248,7 @@ export function ReconciliationWorkspace() {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Lot, address, builder, PO, or invoice"
-                className="field mt-1 h-10 w-full rounded-xl border border-zinc-200/80 bg-[#f5f6f2] px-3 text-sm text-ink outline-none focus:border-pine"
+                className="field mt-1 h-10 w-full rounded-xl border border-[rgba(15,23,42,0.08)] bg-[#f6f5f1] px-3 text-sm text-ink outline-none focus:border-steel"
               />
             </label>
             </div>
@@ -265,7 +265,7 @@ export function ReconciliationWorkspace() {
                   title={item.id === "open" ? "Builder POs still open on the portal" : item.label}
                   onClick={() => setFilter(item.id)}
                   className={`pill rounded-full px-3 py-1.5 text-[13px] ${
-                    active ? "bg-pine text-white" : "border border-zinc-200/80 bg-white text-slate hover:text-ink"
+                    active ? "obsidian" : "border border-[rgba(15,23,42,0.08)] bg-white text-slate hover:text-ink"
                   }`}
                 >
                   {item.label}
@@ -278,7 +278,7 @@ export function ReconciliationWorkspace() {
             {visible.map((row) => {
               const open = expanded === row.id;
               return (
-                <article key={row.id} className="rounded-xl border border-zinc-200/80 p-4 transition-colors duration-150 hover:bg-[#f2f5f2]/90">
+                <article key={row.id} className="rounded-xl border border-[rgba(15,23,42,0.08)] bg-white p-4 shadow-[0_1px_1px_rgba(20,22,26,0.04),0_8px_18px_-14px_rgba(20,22,26,0.16)] transition-colors duration-150 hover:bg-[#f6f5f1]/92">
                   <button type="button" onClick={() => setExpanded(open ? null : row.id)} className="w-full text-left">
                     <div className="flex items-start justify-between gap-3">
                       <div>
@@ -286,7 +286,7 @@ export function ReconciliationWorkspace() {
                         <p className="text-[13px]">{row.builder}</p>
                         <p className="text-[12px] text-slate">{row.address}</p>
                         {row.trade ? (
-                          <p className="mt-1 inline-flex rounded-full bg-[#f5f6f2] px-2 py-0.5 text-[11px] text-slate">
+                          <p className="mt-1 inline-flex rounded-full bg-[#f6f5f1] px-2 py-0.5 text-[11px] text-slate">
                             {row.trade}
                           </p>
                         ) : null}
@@ -419,7 +419,7 @@ export function ReconciliationWorkspace() {
                               <select
                                 value={source.detected.mapping[field] ?? ""}
                                 onChange={(event) => updateMapping(kind, field, event.target.value)}
-                                className="field mt-1 h-9 w-full rounded-lg border border-zinc-200/80 bg-[#f5f6f2] px-2 text-[13px] text-ink"
+                                className="field mt-1 h-9 w-full rounded-lg border border-[rgba(15,23,42,0.08)] bg-[#f6f5f1] px-2 text-[13px] text-ink"
                               >
                                 <option value="">Not mapped</option>
                                 {source.detected.headers.map((header) => (
@@ -458,10 +458,10 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
-function Kpi({ label, value, pine = false }: { label: string; value: string; pine?: boolean }) {
+function Kpi({ label, value, featured = false }: { label: string; value: string; featured?: boolean }) {
   return (
-    <article className={`rounded-2xl p-5 ${pine ? "bg-pine text-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_-14px_rgba(15,23,42,0.09)]" : "surface"}`}>
-      <p className={`text-[11px] font-medium tracking-[0.14em] ${pine ? "text-white/80" : "text-slate"}`}>
+    <article className={`surface-lift rounded-2xl p-5 ${featured ? "obsidian" : "surface"}`}>
+      <p className={`text-[11px] font-medium tracking-[0.14em] ${featured ? "text-white/80" : "text-slate"}`}>
         {label}
       </p>
       <p className="tabular mt-2 font-mono text-[28px] tracking-[-0.04em]">{value}</p>
@@ -481,7 +481,7 @@ function LedgerRows({
   return (
     <>
       <tr
-        className={`row-hover cursor-pointer border-b border-zinc-200/80 ${open ? "bg-[#f2f5f2]" : ""}`}
+        className={`row-hover cursor-pointer border-b border-[rgba(15,23,42,0.08)] ${open ? "bg-[#f6f5f1]" : ""}`}
         onClick={onToggle}
       >
         <td className="py-3 pr-3 align-top">
@@ -501,7 +501,7 @@ function LedgerRows({
         <td className="py-3 pr-3 align-top text-[13px]">
           <p>{row.stage}</p>
           {row.trade ? (
-            <p className="mt-1 inline-flex rounded-full bg-[#f5f6f2] px-2 py-0.5 text-[11px] text-slate">
+            <p className="mt-1 inline-flex rounded-full bg-[#f6f5f1] px-2 py-0.5 text-[11px] text-slate">
               {row.trade}
             </p>
           ) : null}
@@ -521,7 +521,7 @@ function LedgerRows({
           </span>
         </td>
       </tr>
-      <tr className="border-b border-zinc-200/80 bg-[#f7f8f5]">
+      <tr className="border-b border-[rgba(15,23,42,0.08)] bg-[#f8f7f3]">
         <td colSpan={8} className="p-0">
           <div className="expand" data-open={open}>
             <div className="expand-inner">
@@ -580,7 +580,7 @@ function Breakdown({
   note?: string;
 }) {
   return (
-    <div className="rounded-xl border border-zinc-200/80 bg-white p-4">
+    <div className="rounded-xl border border-[rgba(15,23,42,0.08)] bg-white p-4 shadow-[0_1px_1px_rgba(20,22,26,0.04)]">
       <p className="text-[12px] font-medium tracking-[0.12em] text-slate">{title.toUpperCase()}</p>
       <dl className="mt-3 space-y-2">
         {lines.map(([label, value]) => (
@@ -636,14 +636,14 @@ function Dropzone({
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="btn inline-flex h-9 items-center rounded-[10px] bg-pine px-3 text-[13px] font-medium text-white"
+          className="btn obsidian inline-flex h-9 items-center rounded-[10px] px-3 text-[13px] font-medium"
         >
           Choose file
         </button>
         <button
           type="button"
           onClick={() => downloadText(sampleName, sampleCsv)}
-          className="text-[13px] text-pine underline underline-offset-4 transition-opacity duration-200 hover:opacity-75"
+          className="text-[13px] text-steel underline underline-offset-4 transition-opacity duration-200 hover:opacity-75"
         >
           Download {sampleName}
         </button>
