@@ -38,6 +38,7 @@ export type Invoice = {
   builder: string;
   poNumber: string;
   stage: string;
+  trade: string;
   amount: number;
   invoiceDate: string;
 };

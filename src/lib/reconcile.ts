@@ -117,7 +117,7 @@ export function reconcile(
       poNumber: invoice.poNumber,
       poType: null,
       stage: invoice.stage,
-      trade: "",
+      trade: invoice.trade,
       poAmount: null,
       invoiceNumber: invoice.invoiceNumber,
       invoiceAmount: invoice.amount,

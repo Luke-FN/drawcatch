@@ -56,6 +56,7 @@ export function recordsToInvoices(records: Record<string, string>[], mapping: Co
         builder: mappedValue(record, mapping, "builder") || "Unknown builder",
         poNumber: mappedValue(record, mapping, "po_number"),
         stage: mappedValue(record, mapping, "stage"),
+        trade: mappedValue(record, mapping, "trade"),
         amount,
         invoiceDate: mappedValue(record, mapping, "invoice_date"),
       } satisfies Invoice;

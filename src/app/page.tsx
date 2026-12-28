@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { PilotForm } from "@/components/PilotForm";
 import { SiteHeader } from "@/components/SiteHeader";
-import { formatMoneyCompact } from "@/lib/money";
-import { SAMPLE_PREVIEW_ROWS } from "@/lib/sample-data";
+import { formatMoney, formatMoneyCompact } from "@/lib/money";
+import { reconcile, statusDisplay } from "@/lib/reconcile";
+import { SAMPLE_INVOICES, SAMPLE_POS, SAMPLE_PREVIEW_ROWS, SAMPLE_PRICE_BOOK } from "@/lib/sample-data";
+
+const SAMPLE_RESULT = reconcile(SAMPLE_POS, SAMPLE_INVOICES, SAMPLE_PRICE_BOOK);
+const SAMPLE_EXCEPTIONS = SAMPLE_RESULT.rows.filter((row) => row.status !== "matched");
 
 const STEPS = [
   {
@@ -39,7 +43,7 @@ const PLANS = [
   {
     name: "Multi-Division",
     price: "$299/mo",
-    detail: "HVAC, plumbing, framing, and siding in one workspace.",
+    detail: "Electrical, HVAC, plumbing, framing, drywall, siding, roofing, and insulation in one workspace.",
     items: ["All Standard features", "Division-level totals", "Shared mismatch exports"],
   },
 ];
@@ -78,12 +82,18 @@ export default function HomePage() {
             <p className="mt-5 text-[14px] text-slate">
               Works with SupplyPro, BuildBase, Buildertrend, QuickBooks, and Knowify.
             </p>
+            <p className="mt-2 max-w-[52ch] text-[14px] text-slate">
+              Built for electrical, HVAC, plumbing, framing, drywall, siding, roofing, insulation, and
+              other residential trades.
+            </p>
           </div>
 
           <aside className="hairline card-shadow rounded-2xl bg-white p-6">
             <div className="flex items-center justify-between text-[12px] font-medium tracking-[0.16em] text-slate">
               <span>EXAMPLE DATA</span>
-              <span className="tabular font-mono text-[13px] tracking-normal text-ink">$6,665</span>
+              <span className="tabular font-mono text-[13px] tracking-normal text-ink">
+                {formatMoneyCompact(SAMPLE_RESULT.recoverableLeak)}
+              </span>
             </div>
             <div className="mt-5 divide-y divide-stone">
               {SAMPLE_PREVIEW_ROWS.map((row) => (
@@ -105,7 +115,8 @@ export default function HomePage() {
               ))}
             </div>
             <p className="mt-2 text-[13px] text-slate">
-              Sample preview · 7 exceptions flagged across 12 builder POs
+              Sample preview · {SAMPLE_RESULT.flaggedLots} exceptions flagged across{" "}
+              {SAMPLE_RESULT.builderPosChecked} builder POs
             </p>
           </aside>
         </div>
@@ -116,6 +127,10 @@ export default function HomePage() {
         <h2 className="mt-3 text-[32px] font-semibold tracking-[-0.04em]">
           From builder paperwork to a lot-by-lot report.
         </h2>
+        <p className="mt-3 max-w-[62ch] text-[16px] leading-7 text-slate">
+          Use the same lot-by-lot check for electrical, HVAC, plumbing, framing, drywall, siding,
+          roofing, and insulation draws.
+        </p>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {STEPS.map((step) => (
             <article key={step.n} className="hairline rounded-2xl bg-white p-6">
@@ -131,11 +146,13 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1180px] px-6 py-16">
           <p className="text-[12px] font-medium tracking-[0.18em] text-pine">SAMPLE REPORT</p>
           <h2 className="mt-3 text-[32px] font-semibold tracking-[-0.04em]">
-            Seven exceptions. $6,665 still sitting on the table.
+            {SAMPLE_RESULT.flaggedLots} exceptions. {formatMoneyCompact(SAMPLE_RESULT.recoverableLeak)}{" "}
+            still sitting on the table.
           </h2>
           <p className="mt-3 max-w-[60ch] text-[16px] leading-7 text-slate">
-            Fictional production data for Cedarline Homes, Northridge Builders, Oakcrest Residential,
-            Alderbrook Developments, and Maplewood Homes. Open the live tool to expand each lot.
+            Fictional production data covering electrical, HVAC, plumbing, framing, drywall, siding,
+            and roofing for Cedarline Homes, Northridge Builders, Oakcrest Residential, Alderbrook
+            Developments, and Maplewood Homes. Open the live tool to expand each lot.
           </p>
           <div className="mt-8 overflow-x-auto rounded-2xl border border-stone">
             <table className="w-full min-w-[560px] text-left text-[13px]">
@@ -148,20 +165,14 @@ export default function HomePage() {
                 </tr>
               </thead>
               <tbody>
-                {[
-                  ["WB-118", "Cedarline Homes", "Unbilled VPO", "$650.00"],
-                  ["LR-042", "Northridge Builders", "Unbilled draw", "$1,680.00"],
-                  ["PH-207", "Oakcrest Residential", "Price-book variance", "$185.00"],
-                  ["SB-063", "Alderbrook Developments", "Portal gap", "$2,150.00"],
-                  ["LR-055", "Northridge Builders", "Unbilled draw", "$1,420.00"],
-                  ["FC-108", "Maplewood Homes", "Price-book variance", "$40.00"],
-                  ["FC-077", "Maplewood Homes", "Portal gap", "$540.00"],
-                ].map(([lot, builder, finding, amount]) => (
-                  <tr key={lot} className="border-t border-stone">
-                    <td className="tabular whitespace-nowrap px-4 py-3 font-mono">{lot}</td>
-                    <td className="px-4 py-3">{builder}</td>
-                    <td className="px-4 py-3 text-[#be123c]">{finding}</td>
-                    <td className="tabular whitespace-nowrap px-4 py-3 text-right font-mono">{amount}</td>
+                {SAMPLE_EXCEPTIONS.map((row) => (
+                  <tr key={row.id} className="border-t border-stone">
+                    <td className="tabular whitespace-nowrap px-4 py-3 font-mono">{row.lot}</td>
+                    <td className="px-4 py-3">{row.builder}</td>
+                    <td className="px-4 py-3 text-[#be123c]">{statusDisplay(row.status)}</td>
+                    <td className="tabular whitespace-nowrap px-4 py-3 text-right font-mono">
+                      {formatMoney(row.flaggedAmount)}
+                    </td>
                   </tr>
                 ))}
               </tbody>

@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { sql } from "@/lib/db";
+import { RESIDENTIAL_TRADE_SET } from "@/lib/trades";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const TRADES = new Set(["HVAC", "Plumbing", "Framing", "Siding", "Multi-trade"]);
 
 function clip(value: unknown, max: number): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
   const monthlyPos = clip(body.monthlyPos, 40);
   const notes = clip(body.notes, 800);
 
-  if (!name || !company || !EMAIL.test(email) || !TRADES.has(trade)) {
+  if (!name || !company || !EMAIL.test(email) || !RESIDENTIAL_TRADE_SET.has(trade)) {
     return NextResponse.json(
       { ok: false, error: "Enter a name, work email, company, and trade." },
       { status: 400 },

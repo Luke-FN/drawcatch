@@ -34,7 +34,7 @@ export function samplePosCsv(): string {
 
 export function sampleInvoicesCsv(): string {
   return toCsv([
-    ["invoice_number", "lot", "address", "builder", "po_number", "stage", "amount", "invoice_date"],
+    ["invoice_number", "lot", "address", "builder", "po_number", "stage", "trade", "amount", "invoice_date"],
     ...SAMPLE_INVOICES.map((row) => [
       row.invoiceNumber,
       row.lot,
@@ -42,6 +42,7 @@ export function sampleInvoicesCsv(): string {
       row.builder,
       row.poNumber,
       row.stage,
+      row.trade,
       row.amount.toFixed(2),
       row.invoiceDate,
     ]),

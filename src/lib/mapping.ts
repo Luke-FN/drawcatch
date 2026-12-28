@@ -22,6 +22,7 @@ const INVOICE_FIELDS = [
   "builder",
   "po_number",
   "stage",
+  "trade",
   "amount",
   "invoice_date",
 ] as const;

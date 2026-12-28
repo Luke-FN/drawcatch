@@ -9,6 +9,7 @@ import { detectMapping, FIELD_SETS, tableFromCsv } from "@/lib/mapping";
 import { formatMoney } from "@/lib/money";
 import { isMismatch, reconcile, statusDisplay } from "@/lib/reconcile";
 import { SAMPLE_INVOICES, SAMPLE_POS, SAMPLE_PRICE_BOOK } from "@/lib/sample-data";
+import { RESIDENTIAL_TRADES } from "@/lib/trades";
 import { sampleInvoicesCsv, samplePosCsv, samplePriceBookCsv } from "@/lib/sample-csv";
 import type {
   BuilderPo,
@@ -63,6 +64,7 @@ function matchesSearch(row: LedgerRow, query: string): boolean {
     row.poNumber,
     row.invoiceNumber,
     row.stage,
+    row.trade,
   ]
     .join(" ")
     .toLowerCase();
@@ -74,6 +76,7 @@ export function ReconciliationWorkspace() {
   const [invoices, setInvoices] = useState<Invoice[]>(SAMPLE_INVOICES);
   const [priceBook, setPriceBook] = useState<PriceBookEntry[]>(SAMPLE_PRICE_BOOK);
   const [filter, setFilter] = useState<FilterId>("mismatches");
+  const [tradeFilter, setTradeFilter] = useState("all");
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState<string | null>(null);
   const [sources, setSources] = useState<Partial<Record<SourceKind, SourceState>>>({});
@@ -83,7 +86,10 @@ export function ReconciliationWorkspace() {
 
   const result = useMemo(() => reconcile(pos, invoices, priceBook), [pos, invoices, priceBook]);
   const visible = result.rows.filter(
-    (row) => matchesFilter(row, filter) && matchesSearch(row, query.trim().toLowerCase()),
+    (row) =>
+      matchesFilter(row, filter) &&
+      matchesSearch(row, query.trim().toLowerCase()) &&
+      (tradeFilter === "all" || row.trade === tradeFilter),
   );
 
   function loadSample() {
@@ -93,9 +99,10 @@ export function ReconciliationWorkspace() {
     setSources({});
     setUsingSample(true);
     setFilter("mismatches");
+    setTradeFilter("all");
     setQuery("");
     setExpanded(null);
-    setSampleNotice("Sample builder data loaded: 12 POs, 7 flagged lots, $6,665.00 recoverable.");
+    setSampleNotice("Sample builder data loaded across electrical, HVAC, plumbing, framing, drywall, siding, and roofing.");
   }
 
   function applySource(kind: SourceKind, next: SourceState) {
@@ -209,7 +216,23 @@ export function ReconciliationWorkspace() {
                 and price book.
               </p>
             </div>
-            <label className="block w-full max-w-sm text-[13px] text-slate">
+            <div className="flex w-full max-w-xl flex-col gap-3 sm:flex-row">
+            <label className="block w-full text-[13px] text-slate">
+              Trade
+              <select
+                value={tradeFilter}
+                onChange={(event) => setTradeFilter(event.target.value)}
+                className="mt-1 h-10 w-full rounded-xl border border-stone bg-alabaster px-3 text-sm text-ink outline-none focus:border-pine"
+              >
+                <option value="all">All trades</option>
+                {RESIDENTIAL_TRADES.map((trade) => (
+                  <option key={trade} value={trade}>
+                    {trade}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="block w-full text-[13px] text-slate">
               Search
               <input
                 value={query}
@@ -218,6 +241,7 @@ export function ReconciliationWorkspace() {
                 className="mt-1 h-10 w-full rounded-xl border border-stone bg-alabaster px-3 text-sm text-ink outline-none focus:border-pine"
               />
             </label>
+            </div>
           </div>
 
           <div className="mt-4 flex flex-wrap gap-2">
@@ -251,6 +275,11 @@ export function ReconciliationWorkspace() {
                         <p className="tabular font-mono text-[13px]">{row.lot}</p>
                         <p className="text-[13px]">{row.builder}</p>
                         <p className="text-[12px] text-slate">{row.address}</p>
+                        {row.trade ? (
+                          <p className="mt-1 inline-flex rounded-full bg-alabaster px-2 py-0.5 text-[11px] text-slate">
+                            {row.trade}
+                          </p>
+                        ) : null}
                       </div>
                       <span className={`inline-flex rounded-full px-2.5 py-1 text-[12px] ${badgeClass(row.status)}`}>
                         {statusDisplay(row.status)}
@@ -430,7 +459,14 @@ function LedgerRows({
           <p className="text-[12px] text-slate">{row.community || "—"}</p>
         </td>
         <td className="tabular py-3 pr-3 align-top font-mono text-[13px]">{row.poNumber || "—"}</td>
-        <td className="py-3 pr-3 align-top text-[13px]">{row.stage}</td>
+        <td className="py-3 pr-3 align-top text-[13px]">
+          <p>{row.stage}</p>
+          {row.trade ? (
+            <p className="mt-1 inline-flex rounded-full bg-alabaster px-2 py-0.5 text-[11px] text-slate">
+              {row.trade}
+            </p>
+          ) : null}
+        </td>
         <td className="tabular py-3 pr-3 text-right align-top font-mono text-[13px]">
           {formatMoney(row.poAmount)}
         </td>

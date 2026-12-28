@@ -1,8 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-
-const TRADES = ["HVAC", "Plumbing", "Framing", "Siding", "Multi-trade"];
+import { RESIDENTIAL_TRADES } from "@/lib/trades";
 
 export function PilotForm() {
   const [status, setStatus] = useState<"idle" | "saving" | "done" | "error">("idle");
@@ -77,10 +76,10 @@ export function PilotForm() {
           <select
             required
             name="trade"
-            defaultValue="HVAC"
+            defaultValue="Electrical"
             className="mt-1.5 h-11 w-full rounded-xl border border-stone bg-alabaster px-3 text-ink outline-none focus:border-pine"
           >
-            {TRADES.map((trade) => (
+            {RESIDENTIAL_TRADES.map((trade) => (
               <option key={trade}>{trade}</option>
             ))}
           </select>
