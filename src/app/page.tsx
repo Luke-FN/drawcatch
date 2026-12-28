@@ -50,10 +50,10 @@ const PLANS = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-alabaster text-ink">
+    <div className="min-h-screen text-ink">
       <SiteHeader />
 
-      <section className="hero-grid border-b border-stone">
+      <section className="canvas">
         <div className="mx-auto grid max-w-[1180px] items-center gap-12 px-6 py-16 lg:grid-cols-[1.28fr_0.82fr] lg:py-20">
           <div>
             <p className="text-[12px] font-medium tracking-[0.18em] text-pine">
@@ -71,11 +71,11 @@ export default function HomePage() {
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <Link
                 href="/app"
-                className="inline-flex h-11 items-center rounded-[10px] bg-pine px-5 text-[15px] font-medium text-white hover:bg-[#0c3d2f]"
+                className="btn inline-flex h-11 items-center rounded-[10px] bg-pine px-5 text-[15px] font-medium text-white hover:bg-[#0c3d2f]"
               >
                 Try the Live Tool
               </Link>
-              <a href="#pilot" className="text-[15px] font-medium text-ink underline underline-offset-4">
+              <a href="#pilot" className="text-[15px] font-medium text-ink underline underline-offset-4 transition-colors duration-200 hover:text-pine">
                 Join the Pilot
               </a>
             </div>
@@ -88,7 +88,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <aside className="hairline card-shadow rounded-2xl bg-white p-6">
+          <aside className="surface rounded-2xl p-6">
             <div className="flex items-center justify-between text-[12px] font-medium tracking-[0.16em] text-slate">
               <span>EXAMPLE DATA</span>
               <span className="tabular font-mono text-[13px] tracking-normal text-ink">
@@ -122,7 +122,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="how-it-works" className="mx-auto max-w-[1180px] px-6 py-16">
+      <section id="how-it-works" className="band">
+        <div className="mx-auto max-w-[1180px] px-6 py-16">
         <p className="text-[12px] font-medium tracking-[0.18em] text-pine">HOW IT WORKS</p>
         <h2 className="mt-3 text-[32px] font-semibold tracking-[-0.04em]">
           From builder paperwork to a lot-by-lot report.
@@ -133,16 +134,17 @@ export default function HomePage() {
         </p>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {STEPS.map((step) => (
-            <article key={step.n} className="hairline rounded-2xl bg-white p-6">
+            <article key={step.n} className="surface rounded-2xl p-6">
               <p className="tabular font-mono text-[13px] text-pine">{step.n}</p>
               <h3 className="mt-4 text-[18px] font-semibold tracking-[-0.03em]">{step.title}</h3>
               <p className="mt-2 text-[14px] leading-6 text-slate">{step.body}</p>
             </article>
           ))}
         </div>
+        </div>
       </section>
 
-      <section id="sample-report" className="border-y border-stone bg-white">
+      <section id="sample-report" className="bg-white">
         <div className="mx-auto max-w-[1180px] px-6 py-16">
           <p className="text-[12px] font-medium tracking-[0.18em] text-pine">SAMPLE REPORT</p>
           <h2 className="mt-3 text-[32px] font-semibold tracking-[-0.04em]">
@@ -154,9 +156,9 @@ export default function HomePage() {
             and roofing for Cedarline Homes, Northridge Builders, Oakcrest Residential, Alderbrook
             Developments, and Maplewood Homes. Open the live tool to expand each lot.
           </p>
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-stone">
+          <div className="surface mt-8 overflow-x-auto rounded-2xl">
             <table className="w-full min-w-[560px] text-left text-[13px]">
-              <thead className="bg-alabaster text-[11px] tracking-[0.12em] text-slate">
+              <thead className="bg-[#f5f6f2] text-[11px] tracking-[0.12em] text-slate">
                 <tr>
                   <th className="px-4 py-3 font-medium">LOT</th>
                   <th className="px-4 py-3 font-medium">BUILDER</th>
@@ -166,7 +168,7 @@ export default function HomePage() {
               </thead>
               <tbody>
                 {SAMPLE_EXCEPTIONS.map((row) => (
-                  <tr key={row.id} className="border-t border-stone">
+                  <tr key={row.id} className="row-hover border-t border-zinc-200/80">
                     <td className="tabular whitespace-nowrap px-4 py-3 font-mono">{row.lot}</td>
                     <td className="px-4 py-3">{row.builder}</td>
                     <td className="px-4 py-3 text-[#be123c]">{statusDisplay(row.status)}</td>
@@ -180,14 +182,15 @@ export default function HomePage() {
           </div>
           <Link
             href="/app"
-            className="mt-6 inline-flex h-11 items-center rounded-[10px] bg-pine px-5 text-[15px] font-medium text-white hover:bg-[#0c3d2f]"
+            className="btn mt-6 inline-flex h-11 items-center rounded-[10px] bg-pine px-5 text-[15px] font-medium text-white hover:bg-[#0c3d2f]"
           >
             Open the sample ledger
           </Link>
         </div>
       </section>
 
-      <section id="pricing" className="mx-auto max-w-[1180px] px-6 py-16">
+      <section id="pricing" className="canvas">
+        <div className="mx-auto max-w-[1180px] px-6 py-16">
         <p className="text-[12px] font-medium tracking-[0.18em] text-pine">PRICING</p>
         <h2 className="mt-3 text-[32px] font-semibold tracking-[-0.04em]">
           Start with a free pilot check.
@@ -196,7 +199,7 @@ export default function HomePage() {
           {PLANS.map((plan) => (
             <article
               key={plan.name}
-              className={`rounded-2xl p-6 ${plan.featured ? "bg-pine text-white" : "hairline bg-white"}`}
+              className={`rounded-2xl p-6 ${plan.featured ? "bg-pine text-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_-14px_rgba(15,23,42,0.09)]" : "surface"}`}
             >
               <p className={`text-[13px] ${plan.featured ? "text-white/80" : "text-slate"}`}>{plan.name}</p>
               <p className="tabular mt-3 font-mono text-[32px] tracking-[-0.04em]">{plan.price}</p>
@@ -211,16 +214,17 @@ export default function HomePage() {
             </article>
           ))}
         </div>
+        </div>
       </section>
 
-      <section id="pilot" className="border-t border-stone">
+      <section id="pilot" className="bg-pine-deep text-white">
         <div className="mx-auto grid max-w-[1180px] gap-10 px-6 py-16 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <p className="text-[12px] font-medium tracking-[0.18em] text-pine">FOUNDING PILOT</p>
+            <p className="text-[12px] font-medium tracking-[0.18em] text-[#b7d2c6]">FOUNDING PILOT</p>
             <h2 className="mt-3 text-[32px] font-semibold tracking-[-0.04em]">
               Join the pilot and run a free check.
             </h2>
-            <p className="mt-3 max-w-[42ch] text-[16px] leading-7 text-slate">
+            <p className="mt-3 max-w-[42ch] text-[16px] leading-7 text-white/75">
               Tell us the trade and builder mix. We will confirm as soon as your request is saved.
             </p>
           </div>
@@ -228,10 +232,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer className="border-t border-stone">
-        <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-3 px-6 py-8 text-[13px] text-slate">
+      <footer className="bg-pine-deep">
+        <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-3 border-t border-white/10 px-6 py-8 text-[13px] text-white/70">
           <p>DrawCatch · fictional sample data only</p>
-          <Link href="/app" className="text-ink underline underline-offset-4">
+          <Link href="/app" className="text-white underline underline-offset-4 transition-opacity duration-200 hover:opacity-80">
             Live tool
           </Link>
         </div>

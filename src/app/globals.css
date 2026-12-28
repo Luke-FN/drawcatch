@@ -1,24 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --alabaster: #fafaf9;
+  --alabaster: #f5f6f2;
+  --band: #ecefe9;
   --card: #ffffff;
   --ink: #111827;
   --slate: #52525b;
   --stone: #e4e4e7;
   --pine: #0f4c3a;
+  --pine-deep: #0d3b2e;
   --pine-hover: #0c3d2f;
   --rose: #be123c;
   --amber: #a16207;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -14px rgba(15, 23, 42, 0.09);
 }
 
 @theme inline {
   --color-alabaster: var(--alabaster);
+  --color-band: var(--band);
   --color-card: var(--card);
   --color-ink: var(--ink);
   --color-slate: var(--slate);
   --color-stone: var(--stone);
   --color-pine: var(--pine);
+  --color-pine-deep: var(--pine-deep);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -33,9 +39,13 @@ html {
 
 body {
   margin: 0;
-  background: var(--alabaster);
   color: var(--ink);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  background-color: #f5f6f2;
+  background-image:
+    radial-gradient(ellipse 80% 46% at 50% -8%, rgba(15, 76, 58, 0.055), transparent 62%),
+    radial-gradient(ellipse 54% 38% at 88% 0%, rgba(218, 215, 205, 0.22), transparent 58%);
+  background-repeat: no-repeat;
 }
 
 .tabular {
@@ -43,22 +53,172 @@ body {
   font-feature-settings: "tnum" 1;
 }
 
-.hero-grid {
-  background-color: var(--alabaster);
-  background-image:
-    linear-gradient(to right, rgba(17, 24, 39, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 24, 39, 0.045) 1px, transparent 1px);
-  background-size: 44px 44px;
+.canvas {
+  background-color: transparent;
+}
+
+.band {
+  background-color: #ecefe9;
+}
+
+.surface {
+  background: #ffffff;
+  border: 1px solid rgb(228 228 231 / 0.8);
+  box-shadow: var(--shadow-card);
 }
 
 .hairline {
-  border: 1px solid var(--stone);
+  border: 1px solid rgb(228 228 231 / 0.8);
 }
 
 .card-shadow {
-  box-shadow: 0 18px 40px rgba(17, 24, 39, 0.06);
+  box-shadow: var(--shadow-card);
+}
+
+.btn,
+.pill,
+.field {
+  transition:
+    transform 200ms ease-out,
+    box-shadow 200ms ease-out,
+    background-color 200ms ease-out,
+    border-color 200ms ease-out,
+    color 200ms ease-out,
+    opacity 200ms ease-out;
+}
+
+.btn {
+  outline: none;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn:focus-visible,
+.pill:focus-visible,
+.field:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(15, 76, 58, 0.25);
+}
+
+.pill:hover {
+  transform: translateY(-1px);
+}
+
+.pill:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.row-hover {
+  transition: background-color 150ms ease-out;
+}
+
+.row-hover:hover {
+  background-color: rgb(242 245 242 / 0.9);
+}
+
+.expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 240ms var(--ease),
+    opacity 240ms var(--ease);
+}
+
+.expand[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.expand-inner {
+  overflow: hidden;
+}
+
+.chevron {
+  display: inline-block;
+  transition: transform 200ms var(--ease);
+}
+
+.chevron[data-open="true"] {
+  transform: rotate(180deg);
+}
+
+.fade-swap {
+  animation: fade-swap 220ms var(--ease);
+}
+
+.confirm-in {
+  animation: confirm-in 240ms var(--ease);
+}
+
+.dropzone {
+  transition:
+    border-color 200ms ease-out,
+    background-color 200ms ease-out,
+    box-shadow 200ms ease-out,
+    transform 200ms ease-out;
+}
+
+.dropzone:hover,
+.dropzone[data-over="true"] {
+  border-color: #0f4c3a;
+  background-color: #f7faf7;
+  box-shadow: var(--shadow-card);
+}
+
+@keyframes fade-swap {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes confirm-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 section[id] {
   scroll-margin-top: 140px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .btn:hover,
+  .pill:hover,
+  .btn:active,
+  .pill:active {
+    transform: none;
+  }
 }
