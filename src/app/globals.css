@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --alabaster: #fafaf9;
+  --card: #ffffff;
+  --ink: #111827;
+  --slate: #52525b;
+  --stone: #e4e4e7;
+  --pine: #0f4c3a;
+  --pine-hover: #0c3d2f;
+  --rose: #be123c;
+  --amber: #a16207;
+}
+
+@theme inline {
+  --color-alabaster: var(--alabaster);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-slate: var(--slate);
+  --color-stone: var(--stone);
+  --color-pine: var(--pine);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--alabaster);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.hero-grid {
+  background-color: var(--alabaster);
+  background-image:
+    linear-gradient(to right, rgba(17, 24, 39, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.hairline {
+  border: 1px solid var(--stone);
+}
+
+.card-shadow {
+  box-shadow: 0 18px 40px rgba(17, 24, 39, 0.06);
+}
+
+section[id] {
+  scroll-margin-top: 140px;
+}

@@ -1,0 +1,230 @@
+import Link from "next/link";
+import { PilotForm } from "@/components/PilotForm";
+import { SiteHeader } from "@/components/SiteHeader";
+import { formatMoneyCompact } from "@/lib/money";
+import { SAMPLE_PREVIEW_ROWS } from "@/lib/sample-data";
+
+const STEPS = [
+  {
+    n: "01",
+    title: "Export builder POs and VPOs",
+    body: "Download the approved purchase orders and VPOs from SupplyPro, BuildBase, or Buildertrend. DrawCatch never asks for a portal login.",
+  },
+  {
+    n: "02",
+    title: "Drop in accounting invoices",
+    body: "Upload the QuickBooks or Knowify invoice CSV. Optional price-book rows catch silent underbilling even when the PO and invoice match.",
+  },
+  {
+    n: "03",
+    title: "Work the lot-by-lot report",
+    body: "See unbilled VPOs, unpaid draws, price-book variances, and portal gaps in one ledger, then export the mismatch report.",
+  },
+];
+
+const PLANS = [
+  {
+    name: "Pilot check",
+    price: "$0",
+    detail: "One free reconciliation on your live builder export.",
+    items: ["Sample or live CSVs", "Lot-by-lot exception report", "CSV mismatch export"],
+  },
+  {
+    name: "Standard",
+    price: "$199/mo",
+    detail: "For a single production trade division.",
+    items: ["Unlimited reconciliations", "Price-book variance checks", "Founding support"],
+    featured: true,
+  },
+  {
+    name: "Multi-Division",
+    price: "$299/mo",
+    detail: "HVAC, plumbing, framing, and siding in one workspace.",
+    items: ["All Standard features", "Division-level totals", "Shared mismatch exports"],
+  },
+];
+
+export default function HomePage() {
+  return (
+    <div className="min-h-screen bg-alabaster text-ink">
+      <SiteHeader />
+
+      <section className="hero-grid border-b border-stone">
+        <div className="mx-auto grid max-w-[1180px] items-center gap-12 px-6 py-16 lg:grid-cols-[1.28fr_0.82fr] lg:py-20">
+          <div>
+            <p className="text-[12px] font-medium tracking-[0.18em] text-pine">
+              FOR PRODUCTION TRADE CONTRACTORS
+            </p>
+            <h1 className="mt-5 text-[40px] leading-[1.05] font-semibold tracking-[-0.045em] sm:text-[52px] xl:text-[56px]">
+              Never leave an approved
+              <br />
+              builder PO unbilled.
+            </h1>
+            <p className="mt-5 max-w-[46ch] text-[18px] leading-8 text-slate">
+              Reconcile builder purchase orders and VPOs against your accounting invoices in
+              seconds—without sharing a portal login.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-5">
+              <Link
+                href="/app"
+                className="inline-flex h-11 items-center rounded-[10px] bg-pine px-5 text-[15px] font-medium text-white hover:bg-[#0c3d2f]"
+              >
+                Try the Live Tool
+              </Link>
+              <a href="#pilot" className="text-[15px] font-medium text-ink underline underline-offset-4">
+                Join the Pilot
+              </a>
+            </div>
+            <p className="mt-5 text-[14px] text-slate">
+              Works with SupplyPro, BuildBase, Buildertrend, QuickBooks, and Knowify.
+            </p>
+          </div>
+
+          <aside className="hairline card-shadow rounded-2xl bg-white p-6">
+            <div className="flex items-center justify-between text-[12px] font-medium tracking-[0.16em] text-slate">
+              <span>EXAMPLE DATA</span>
+              <span className="tabular font-mono text-[13px] tracking-normal text-ink">$6,665</span>
+            </div>
+            <div className="mt-5 divide-y divide-stone">
+              {SAMPLE_PREVIEW_ROWS.map((row) => (
+                <div key={row.lot} className="flex items-start justify-between gap-4 py-4">
+                  <div>
+                    <p className="tabular font-mono text-[13px] text-ink">{row.lot}</p>
+                    <p className="mt-1 text-[13px] text-slate">
+                      {row.builder} · {row.community}
+                    </p>
+                    <p className="text-[13px] text-slate">{row.address}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-[12px] text-[#be123c]">{row.status}</p>
+                    <p className="tabular mt-1 font-mono text-[14px] text-ink">
+                      {formatMoneyCompact(row.amount)}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-2 text-[13px] text-slate">
+              Sample preview · 7 exceptions flagged across 12 builder POs
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="how-it-works" className="mx-auto max-w-[1180px] px-6 py-16">
+        <p className="text-[12px] font-medium tracking-[0.18em] text-pine">HOW IT WORKS</p>
+        <h2 className="mt-3 text-[32px] font-semibold tracking-[-0.04em]">
+          From builder paperwork to a lot-by-lot report.
+        </h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {STEPS.map((step) => (
+            <article key={step.n} className="hairline rounded-2xl bg-white p-6">
+              <p className="tabular font-mono text-[13px] text-pine">{step.n}</p>
+              <h3 className="mt-4 text-[18px] font-semibold tracking-[-0.03em]">{step.title}</h3>
+              <p className="mt-2 text-[14px] leading-6 text-slate">{step.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="sample-report" className="border-y border-stone bg-white">
+        <div className="mx-auto max-w-[1180px] px-6 py-16">
+          <p className="text-[12px] font-medium tracking-[0.18em] text-pine">SAMPLE REPORT</p>
+          <h2 className="mt-3 text-[32px] font-semibold tracking-[-0.04em]">
+            Seven exceptions. $6,665 still sitting on the table.
+          </h2>
+          <p className="mt-3 max-w-[60ch] text-[16px] leading-7 text-slate">
+            Fictional production data for Cedarline Homes, Northridge Builders, Oakcrest Residential,
+            Alderbrook Developments, and Maplewood Homes. Open the live tool to expand each lot.
+          </p>
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-stone">
+            <table className="w-full min-w-[560px] text-left text-[13px]">
+              <thead className="bg-alabaster text-[11px] tracking-[0.12em] text-slate">
+                <tr>
+                  <th className="px-4 py-3 font-medium">LOT</th>
+                  <th className="px-4 py-3 font-medium">BUILDER</th>
+                  <th className="px-4 py-3 font-medium">FINDING</th>
+                  <th className="px-4 py-3 text-right font-medium">FLAGGED</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ["WB-118", "Cedarline Homes", "Unbilled VPO", "$650.00"],
+                  ["LR-042", "Northridge Builders", "Unbilled draw", "$1,680.00"],
+                  ["PH-207", "Oakcrest Residential", "Price-book variance", "$185.00"],
+                  ["SB-063", "Alderbrook Developments", "Portal gap", "$2,150.00"],
+                  ["LR-055", "Northridge Builders", "Unbilled draw", "$1,420.00"],
+                  ["FC-108", "Maplewood Homes", "Price-book variance", "$40.00"],
+                  ["FC-077", "Maplewood Homes", "Portal gap", "$540.00"],
+                ].map(([lot, builder, finding, amount]) => (
+                  <tr key={lot} className="border-t border-stone">
+                    <td className="tabular whitespace-nowrap px-4 py-3 font-mono">{lot}</td>
+                    <td className="px-4 py-3">{builder}</td>
+                    <td className="px-4 py-3 text-[#be123c]">{finding}</td>
+                    <td className="tabular whitespace-nowrap px-4 py-3 text-right font-mono">{amount}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <Link
+            href="/app"
+            className="mt-6 inline-flex h-11 items-center rounded-[10px] bg-pine px-5 text-[15px] font-medium text-white hover:bg-[#0c3d2f]"
+          >
+            Open the sample ledger
+          </Link>
+        </div>
+      </section>
+
+      <section id="pricing" className="mx-auto max-w-[1180px] px-6 py-16">
+        <p className="text-[12px] font-medium tracking-[0.18em] text-pine">PRICING</p>
+        <h2 className="mt-3 text-[32px] font-semibold tracking-[-0.04em]">
+          Start with a free pilot check.
+        </h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {PLANS.map((plan) => (
+            <article
+              key={plan.name}
+              className={`rounded-2xl p-6 ${plan.featured ? "bg-pine text-white" : "hairline bg-white"}`}
+            >
+              <p className={`text-[13px] ${plan.featured ? "text-white/80" : "text-slate"}`}>{plan.name}</p>
+              <p className="tabular mt-3 font-mono text-[32px] tracking-[-0.04em]">{plan.price}</p>
+              <p className={`mt-2 text-[14px] leading-6 ${plan.featured ? "text-white/80" : "text-slate"}`}>
+                {plan.detail}
+              </p>
+              <ul className={`mt-5 space-y-2 text-[14px] ${plan.featured ? "text-white" : "text-ink"}`}>
+                {plan.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="pilot" className="border-t border-stone">
+        <div className="mx-auto grid max-w-[1180px] gap-10 px-6 py-16 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p className="text-[12px] font-medium tracking-[0.18em] text-pine">FOUNDING PILOT</p>
+            <h2 className="mt-3 text-[32px] font-semibold tracking-[-0.04em]">
+              Join the pilot and run a free check.
+            </h2>
+            <p className="mt-3 max-w-[42ch] text-[16px] leading-7 text-slate">
+              Tell us the trade and builder mix. We will confirm as soon as your request is saved.
+            </p>
+          </div>
+          <PilotForm />
+        </div>
+      </section>
+
+      <footer className="border-t border-stone">
+        <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-3 px-6 py-8 text-[13px] text-slate">
+          <p>DrawCatch · fictional sample data only</p>
+          <Link href="/app" className="text-ink underline underline-offset-4">
+            Live tool
+          </Link>
+        </div>
+      </footer>
+    </div>
+  );
+}

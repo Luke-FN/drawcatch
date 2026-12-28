@@ -1,0 +1,11 @@
+invoice_number,lot,address,builder,po_number,stage,amount,invoice_date
+INV-8841,PH-207,912 Pinehollow Court,Oakcrest Residential,OC-5520,HVAC-TR,2665.00,2026-11-18
+INV-8850,SB-063,418 Saddlebrook Drive,Alderbrook Developments,AB-6104,SDG-FN,2150.00,2026-11-19
+INV-8862,FC-108,301 Ferncreek Lane,Maplewood Homes,MW-3341,PLB-TR,1500.00,2026-11-20
+INV-8874,FC-077,88 Ferncreek Lane,Maplewood Homes,MW-3290,HVAC Condensate Repair,540.00,2026-11-21
+INV-8802,WB-204,2204 Willowbend Way,Cedarline Homes,CL-4412,HVAC-RI,2480.00,2026-11-12
+INV-8808,LR-088,88 Larkspur Ridge,Northridge Builders,NB-7902,PLB-UG,2150.00,2026-11-13
+INV-8811,PH-311,311 Pinehollow Court,Oakcrest Residential,OC-5601,HVAC-FN,3220.00,2026-11-14
+INV-8819,SB-091,91 Saddlebrook Drive,Alderbrook Developments,AB-6220,SDG-RI,2890.00,2026-11-15
+INV-8824,FC-142,142 Ferncreek Lane,Maplewood Homes,MW-3408,PLB-FN,1875.00,2026-11-16
+INV-8830,WB-156,156 Willowbend Way,Cedarline Homes,CL-4501,FRM-FN,2430.00,2026-11-17
