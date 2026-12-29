@@ -43,18 +43,20 @@ export function PilotForm() {
   return (
     <form onSubmit={onSubmit} className="surface rounded-2xl p-6 sm:p-8">
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block text-sm text-slate">
+        <label className="block text-sm text-slate" htmlFor="pilot-name">
           Full name
           <input
+            id="pilot-name"
             required
             name="name"
             maxLength={120}
             className="field mt-1.5 h-11 w-full rounded-xl border border-[rgba(15,23,42,0.08)] bg-[#f6f5f1] px-3 text-ink outline-none focus:border-steel"
           />
         </label>
-        <label className="block text-sm text-slate">
+        <label className="block text-sm text-slate" htmlFor="pilot-email">
           Work email
           <input
+            id="pilot-email"
             required
             type="email"
             name="email"
@@ -62,18 +64,20 @@ export function PilotForm() {
             className="field mt-1.5 h-11 w-full rounded-xl border border-[rgba(15,23,42,0.08)] bg-[#f6f5f1] px-3 text-ink outline-none focus:border-steel"
           />
         </label>
-        <label className="block text-sm text-slate">
+        <label className="block text-sm text-slate" htmlFor="pilot-company">
           Company
           <input
+            id="pilot-company"
             required
             name="company"
             maxLength={160}
             className="field mt-1.5 h-11 w-full rounded-xl border border-[rgba(15,23,42,0.08)] bg-[#f6f5f1] px-3 text-ink outline-none focus:border-steel"
           />
         </label>
-        <label className="block text-sm text-slate">
+        <label className="block text-sm text-slate" htmlFor="pilot-trade">
           Trade
           <select
+            id="pilot-trade"
             required
             name="trade"
             defaultValue="Electrical"
@@ -84,18 +88,20 @@ export function PilotForm() {
             ))}
           </select>
         </label>
-        <label className="block text-sm text-slate sm:col-span-2">
+        <label className="block text-sm text-slate sm:col-span-2" htmlFor="pilot-monthly">
           Monthly builder POs
           <input
+            id="pilot-monthly"
             name="monthlyPos"
             maxLength={40}
             placeholder="e.g. 80–120"
             className="field mt-1.5 h-11 w-full rounded-xl border border-[rgba(15,23,42,0.08)] bg-[#f6f5f1] px-3 text-ink outline-none focus:border-steel"
           />
         </label>
-        <label className="block text-sm text-slate sm:col-span-2">
+        <label className="block text-sm text-slate sm:col-span-2" htmlFor="pilot-notes">
           What should we catch first?
           <textarea
+            id="pilot-notes"
             name="notes"
             maxLength={800}
             rows={3}

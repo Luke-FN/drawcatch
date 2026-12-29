@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { PilotForm } from "@/components/PilotForm";
+import { PricingPlans } from "@/components/PricingPlans";
 import { Reveal } from "@/components/Reveal";
 import { SiteHeader } from "@/components/SiteHeader";
 import { formatMoney, formatMoneyCompact } from "@/lib/money";
@@ -25,28 +26,6 @@ const STEPS = [
     n: "03",
     title: "Work the lot-by-lot report",
     body: "See unbilled VPOs, unpaid draws, price-book variances, and portal gaps in one ledger, then export the mismatch report.",
-  },
-];
-
-const PLANS = [
-  {
-    name: "Pilot check",
-    price: "$0",
-    detail: "One free reconciliation on your live builder export.",
-    items: ["Sample or live CSVs", "Lot-by-lot exception report", "CSV mismatch export"],
-  },
-  {
-    name: "Standard",
-    price: "$199/mo",
-    detail: "For a single production trade division.",
-    items: ["Unlimited reconciliations", "Price-book variance checks", "Founding support"],
-    featured: true,
-  },
-  {
-    name: "Multi-Division",
-    price: "$299/mo",
-    detail: "Electrical, HVAC, plumbing, framing, drywall, siding, roofing, and insulation in one workspace.",
-    items: ["All Standard features", "Division-level totals", "Shared mismatch exports"],
   },
 ];
 
@@ -205,26 +184,9 @@ export default function HomePage() {
             <p className="text-[12px] font-medium tracking-[0.18em] text-steel">PRICING</p>
             <h2 className="font-display mt-3 text-[34px] font-medium">Start with a free pilot check.</h2>
           </Reveal>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {PLANS.map((plan, index) => (
-              <Reveal key={plan.name} delay={index * 70}>
-                <article className={`surface-lift h-full rounded-2xl p-6 ${plan.featured ? "obsidian" : "surface"}`}>
-                  <p className={`font-display text-[22px] font-medium ${plan.featured ? "text-white" : "text-ink"}`}>
-                    {plan.name}
-                  </p>
-                  <p className="tabular mt-3 font-mono text-[32px] tracking-[-0.04em]">{plan.price}</p>
-                  <p className={`mt-2 text-[14px] leading-6 ${plan.featured ? "text-white/75" : "text-slate"}`}>
-                    {plan.detail}
-                  </p>
-                  <ul className={`mt-5 space-y-2 text-[14px] ${plan.featured ? "text-white" : "text-ink"}`}>
-                    {plan.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal delay={60}>
+            <PricingPlans />
+          </Reveal>
         </div>
       </section>
 
