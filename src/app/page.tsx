@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
+import { Faq } from "@/components/Faq";
 import { PilotForm } from "@/components/PilotForm";
 import { PricingPlans } from "@/components/PricingPlans";
 import { Reveal } from "@/components/Reveal";
@@ -186,6 +187,18 @@ export default function HomePage() {
           </Reveal>
           <Reveal delay={60}>
             <PricingPlans />
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="faq" className="band">
+        <div className="mx-auto max-w-[1180px] px-6 py-16">
+          <Reveal>
+            <p className="text-[12px] font-medium tracking-[0.18em] text-steel">FAQ</p>
+            <h2 className="font-display mt-3 text-[34px] font-medium">Questions before the first check.</h2>
+          </Reveal>
+          <Reveal delay={60}>
+            <Faq />
           </Reveal>
         </div>
       </section>

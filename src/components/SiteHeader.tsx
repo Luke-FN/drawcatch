@@ -5,6 +5,7 @@ const LINKS = [
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#sample-report", label: "Sample report" },
   { href: "/#pricing", label: "Pricing" },
+  { href: "/#faq", label: "FAQ" },
   { href: "/app", label: "Live tool" },
 ];
 
@@ -21,7 +22,7 @@ export function SiteHeader() {
             Try the Live Tool
           </Link>
         </div>
-        <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] text-slate md:gap-8">
+        <nav className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-slate md:gap-6 md:text-[14px]">
           {LINKS.map((link) => (
             <Link key={link.href} href={link.href} className="transition-colors duration-200 hover:text-ink">
               {link.label}
