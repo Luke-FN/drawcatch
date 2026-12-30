@@ -1,0 +1,16 @@
+lot,address,community,builder,po_number,po_type,stage,trade,amount,portal_status,on_portal
+WB-118,1842 Willowbend Way,Willowbend,Cedarline Homes,CL-V-318,vpo,HVAC Extra Returns,HVAC,650.00,open,yes
+LR-042,67 Larkspur Ridge,Larkspur Ridge,Northridge Builders,NB-7741,po,PLB-RI,Plumbing,1680.00,open,yes
+PH-207,912 Pinehollow Court,Pinehollow,Oakcrest Residential,OC-5520,po,HVAC-TR,HVAC,2665.00,closed,yes
+SB-063,418 Saddlebrook Drive,Saddlebrook,Alderbrook Developments,AB-6104,po,SDG-FN,Siding & Exteriors,2150.00,open,no
+LR-055,81 Larkspur Ridge,Larkspur Ridge,Northridge Builders,NB-7810,po,HVAC-RI,HVAC,1420.00,open,yes
+FC-108,301 Ferncreek Lane,Ferncreek,Maplewood Homes,MW-3341,po,PLB-TR,Plumbing,1500.00,closed,yes
+WB-204,2204 Willowbend Way,Willowbend,Cedarline Homes,CL-4412,po,HVAC-RI,HVAC,2480.00,closed,yes
+LR-088,88 Larkspur Ridge,Larkspur Ridge,Northridge Builders,NB-7902,po,PLB-UG,Plumbing,2150.00,closed,yes
+PH-311,311 Pinehollow Court,Pinehollow,Oakcrest Residential,OC-5601,po,HVAC-FN,HVAC,3220.00,closed,yes
+SB-091,91 Saddlebrook Drive,Saddlebrook,Alderbrook Developments,AB-6220,po,SDG-RI,Siding & Exteriors,2890.00,closed,yes
+FC-142,142 Ferncreek Lane,Ferncreek,Maplewood Homes,MW-3408,po,PLB-FN,Plumbing,1875.00,closed,yes
+WB-156,156 Willowbend Way,Willowbend,Cedarline Homes,CL-4501,po,FRM-FN,Framing,2430.00,closed,yes
+WB-221,2218 Willowbend Way,Willowbend,Cedarline Homes,CL-5614,po,EL-RI,Electrical,1340.00,open,yes
+PH-188,188 Pinehollow Court,Pinehollow,Oakcrest Residential,OC-5714,po,DW-FN,Drywall,2185.00,closed,yes
+SB-117,117 Saddlebrook Drive,Saddlebrook,Alderbrook Developments,AB-6340,po,RF-DR,Roofing,3920.00,closed,yes
